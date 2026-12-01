@@ -1,4 +1,4 @@
-# Official results parameters
+### ----------- Official results parameters -----------
 #seed = 42
 #n_accounts = 1000
 #periods = 1000
@@ -13,7 +13,7 @@
 #causal_alpha = 0.05
 #causal_methods = ["PC", "FCI"]
 
-# Second experiment settings. Amplify the window_size to 20
+### -----------  Second experiment settings. Amplify the window_size to 20
 
 #seed = 42
 #n_accounts = 100
@@ -29,7 +29,7 @@
 #causal_alpha = 0.05
 #causal_methods = ["PC", "FCI"]
 
-# Third experiment settings. Raise the window_size to 20 and raise the budget to 20
+### -----------  Third experiment settings. Raise the window_size to 20 and raise the budget to 20
 
 #seed = 42
 #n_accounts = 100
@@ -45,7 +45,7 @@
 #causal_alpha = 0.05
 #causal_methods = ["PC", "FCI"]
 
-# Fourth experiment settings. Raise the window_size to 20 and raise the budget to 20
+### -----------  Fourth experiment settings. Raise the window_size to 20 and raise the budget to 20
 #seed = 43
 #n_accounts = 100
 #periods = 100
@@ -60,7 +60,7 @@
 #causal_alpha = 0.05
 #causal_methods = ["PC", "FCI"]
 
-# Fifth experiment settings. Raise the window_size to 20 and raise the budget to 20
+### -----------  Fifth experiment settings. Raise the window_size to 20 and raise the budget to 20
 seed = 46
 n_accounts = 100
 periods = 100

@@ -1,15 +1,16 @@
-# <p align="center"> Bayesian Uncertainty and Surprise for Prioritizing Local Causal Investigations in Anti-Money Laundering (working paper) </p>
+# <p align="center"> Bayesian Uncertainty and Surprise for Prioritizing Local Causal Investigations in Anti-Money Laundering (exploratory study) </p>
 
 ##### <p align="center"> [Juan Montenegro](https://github.com/juananmonte), Author<sup>1</sup> Guatemala City, Guatemala; <br>
 #
-This exploratory study uses a Synthetic Data-Generating Process (DGP) to test whether Bayesian uncertainty and surprise can help decide which account periods to investigate when only a limited number can be reviewed (limited budget). A Bayesian Hidden Markov Model (HMM) estimates the probabilities of hidden AML states. Then, uncertainty and surprise scores are measured in order to prioritize investigation windows of accounts to investigate. After that, local causal discovery is used on those periods to identify potential causal relationships among observed variables. This helps formulating hypothesis about the AML process.
+This  exploratory study uses a Synthetic Data-Generating Process (DGP) to test whether Bayesian uncertainty and surprise can help decide which account periods to investigate when only a limited number of  observations can be reviewed (limited budget). A Bayesian Hidden Markov Model (BHMM) estimates the probabilities of hidden AML states. Then, uncertainty and surprise scores are measured in order to prioritize investigation windows of accounts to investigate. After that, local causal discovery is used on those periods to identify potential causal relationships among observed variables. 
 
-- Bayesian HMM: What latent AML state might an account be in  and how uncertain/surpirsed is the model about a prediction?
-- Routing: Given a limited investigation budget, which account windows should be investigated?
-- Causal discovery: What potential relationships exist among the observed variables in those selected windows?
+The following questions helps understand why the discussed methods were used:
 
+- **Bayesian HMM:** What latent AML state might an account be in and how uncertain the model is about that state and how surprised is the model about a prediction?
+- **Routing**: With a limited investigation budget (observations reviewed), which account windows should be prioritized for investigation?
+- **Causal discovery**: What possible relationships exist between the observed variables in those selected windows?
 
-In summary, can those discovered relationships help explain the mechanisms associated with latent AML behaviour?
+In other words, can these discovered relationships help explain the mechanisms associated with latent AML behaviour?
 
 
 ## Project Organization
@@ -74,15 +75,13 @@ In summary, can those discovered relationships help explain the mechanisms assoc
 
 # Research Context
 
-Machine learning models are used in Anti-Money Laundering (AML) systems to identify suspicious transactions and/or unusual account behavior. Nonetheless, these approaches mainly focus on obtaining predictions of possible risk behaviours, risk scores or anomaly scores. These predictions are limited regarding the actual patterns that created an alert. For example, an anomaly detection model such as Isolation Forest can identify unusual observations, but its anomaly score does not establish whether an account is involved in money laundering or explain the relationships among the analyzed variables.
+Machine learning models are used in Anti-Money Laundering (AML) systems to identify suspicious transactions and/or unusual account behavior. Nonetheless, these approaches focus on obtaining predictions of possible risk behaviours, risk scores or anomaly scores. These predictions are limited regarding the actual patterns that created an alert. For example, an anomaly detection model such as Isolation Forest can identify unusual observations, but its anomaly score does not establish whether an account is involved in money laundering or explain the relationships among the analyzed variables.
 
-Bayesian models offer an alternative by allowing beliefs to be updated as new evidence becomes available. In particular, Hidden Markov Models (HMMs) can represent changes in latent behavioral states over time. Their predicted probabilities can be used to calculate uncertainty and surprise, providing additional information beyond a single score. Yet, these metrics do not directly establish the causal mechanisms responsible for suspicious behavior. 
+Bayesian models offer an alternative by allowing beliefs to be updated as new evidence becomes available. In particular, Hidden Markov Models (HMMs) can represent changes in latent states over time. Their predicted probabilities can be used to calculate uncertainty and surprise, providing additional information beyond a single score. Yet, these metrics do not directly establish the causal mechanisms responsible for suspicious behavior. 
 
-Therefore, this study explores whether Bayesian uncertainty and surprise can be used to prioritize account-level time windows for further causal investigation under a limited investigation budget. By combining Bayesian predictions with local causal discovery algorithms, the proposed framework investigates whether uncertainty/surprise-aware prioritization can improve the recovery of causal relationships among observed variables compared to random selection.
+Therefore, this study explores whether Bayesian uncertainty and surprise can be used to prioritize windows for further causal investigation under a limited investigation budget. By combining Bayesian predictions with local causal discovery algorithms, the proposed framework investigates whether uncertainty/surprise prioritization can improve the recovery of causal relationships among observed variables compared to random selection.
 
 # Research Question
-
-## Research Question
 
 **Can Bayesian AML-state uncertainty and surprise help prioritize account-level time windows for local causal investigation, improving causal structure recovery under a limited investigation budget?**
 
@@ -90,26 +89,36 @@ Therefore, this study explores whether Bayesian uncertainty and surprise can be 
 
 - **Investigation budget:** The maximum number of observation windows that can be selected for local causal analysis.
 - **Uncertainty:** A measure of how unsure the Bayesian model is about which latent AML state an account occupies.
-- **Surprise:** A measure of how unexpected an observation or inferred state is according to the model's estimated probabilities.
-- Causal structure recovery: The identification of relationships among observed variables, evaluated against the known reference graph using precision, recall, and F1-score. This does not imply complete causal mechanism recovery or estimation of causal effects.
+- **Surprise:** A measure of how unexpected an observation is according to the model's estimated probabilities.
+- **Causal structure recovery:** The identification of relationships among observed variables, evaluated against the ground truth graph using precision, recall, and F1-score. This does not imply complete causal mechanism recovery or estimation of causal effects.
 
 --------
-
 
 # Methodology
 
 The experiment consists of five stages:
 
-1. Synthetic data generation. Simulate account trajectories with latent AML states and observed variables, including economic context, network exposure, structuring score, cross-border ratio, and transaction volume. The known data-generating process provides a reference for evaluating recovered relationships.
-2. Bayesian state estimation. Fit a Bayesian hidden Markov model to the observed account sequences. Posterior draws are aligned to address label switching before calculating state probabilities and routing scores.
-3. Investigation selection. Score candidate observation windows using uncertainty about the latent state, predictive surprise, or a combination of both. Each strategy selects windows under the same investigation budget.
-4. Local causal discovery. Apply the PC algorithm to the observations associated with the selected windows to estimate relationships among the observed variables.
-5. Evaluation. Compare the recovered graph structure with the reference structure using precision, recall, and F1. Compare the routing strategies with repeated random selection and examine variability across simulation seeds.
-The Bayesian model guides where to investigate; the causal discovery stage estimates local graph structure. Uncertainty and surprise serve as selection criteria and are not themselves evidence of a causal relationship.
+1. **Synthetic Data Generation Process:** Simulate account trajectories with latent AML states and the following observed variables:
+    - Economic context
+    - Account exposure
+    - Structuring score
+    - Cross-border ratio
+    - Transaction volume. 
+2. **Bayesian state estimation:** Use a Bayesian Hidden Markov model to the observed account values. Posterior draws are aligned with label switching before calculating state probabilities and routing scores.
+3. **Investigation selection:** Score candidate observation windows using uncertainty about the latent state, predictive surprise, or a combination of both. Each strategy selects windows under the same investigation budget.
+4. **Local causal discovery:** Apply the PC algorithm to the observations associated with the selected windows to estimate relationships among the observed variables.
+5. **Evaluation:** Compare the recovered graph structure with theground truth structure using precision, recall, and F1. Compare the routing strategies against random selection and examine variability across different random seeds and budgets .
+
+
+The Bayesian model guides where to investigate
+
+The causal discovery estimates local graph structure. 
+
+Uncertainty and surprise serve as selection criteria (they are not evidence of a causal relationship).
 
 # Main results
 
-The configuration used for these results were (in `experiment.tom`) :  
+The configuration used for these results were (in `configs/experiment.tom`) :  
   
 - seed = 42
 - n_accounts = 1000
@@ -133,35 +142,41 @@ Results:
 | Combined    | 3  | 1  | 1  | 0.750     | 0.750  | 0.750    |
 | Random      | 3  | 1  | 1  | 0.750     | 0.750  | 0.750    |
 
-Causal skeleton recovery performance across routing strategies under a fixed investigation budget of 20 observation windows. Surprise-based routing achieves the highest F1-score (0.800) and recall (1.000) in this experiment. Results are preliminary and do not establish consistent superiority over random selection.
+Table 1: Causal discovery performance across routing strategies under a fixed investigation budget of 20 observation windows. Surprise-based routing achieves the highest F1-score (0.800) and recall (1.000) in this experiment. Results are preliminary and do not establish consistent superiority over random selection.
 
 # Main conclusions so far
 
-- **Bayesian uncertainty and surprise provide alternative criteria for prioritizing local causal investigations.** The proposed framework demonstrates how posterior information from a Bayesian Hidden Markov Model can guide the selection of observation windows under a limited investigation budget, connecting probabilistic state estimation with local causal structure discovery.
+- **Bayesian uncertainty and surprise provide a plausible methodology for prioritizing local causal investigations.** The proposed framework demonstrates how posterior information from a Bayesian Hidden Markov Model can help guide the selection of observation windows under a limited investigation budget and find causal relationships of the observed variables with local causal discovery.
 
-- **Surprise-based prioritization shows promising preliminary results for causal structure recovery.** In the reported experiment, surprise-based routing achieved the highest F1-score (0.80) and recall (1.00), outperforming uncertainty-based (0.67 F1), combined (0.75 F1), and random routing (0.75 F1). These results suggest that unexpected observations may contain useful information for causal structure discovery, although further experiments are needed to establish whether this advantage is consistent.
+- **Surprise-based strategy shows promising preliminary results for causal structure recovery.** Surprise-based routing achieved the highest F1-score (0.80) and recall (1.00), outperforming uncertainty-based (F1: 0.67), combined (F1: 0.75), and random routing (F1: 0.75). These results suggest that unexpected observations may contain useful information for causal structure discovery, although further experiments are needed to establish whether this advantage is consistent.
 
-- **Bayesian prioritization does not guarantee better causal structure recovery.** The performance differences among routing strategies indicate that uncertainty and surprise are not necessarily equally informative for causal discovery. The results highlight the importance of evaluating investigation strategies against appropriate baselines rather than assuming that higher Bayesian uncertainty leads to more informative causal investigations.
--------
-#
+- **Bayesian prioritization does not guarantee better causal structure recovery.** Despite the promising results, The performance differences among routing strategies demonstrate that uncertainty and surprise are not significantly better for causal discovery. The results highlight the importance of evaluating investigation strategies against appropriate baselines rather than assuming that higher Bayesian uncertainty leads to more informative causal investigations.
+
 # Limitations
 
-This study is an exploratory pilot with several limitations:
+Due to the nature of this being an exploratory stury, there are several limitations:
 
-- Synthetic setting. The data follow a specified simulation process and do not capture the full complexity of real financial activity. Results do not establish effectiveness on real AML cases.
-- Model assumptions. The Bayesian hidden Markov model provides a simplified representation of account activity. Its uncertainty estimates depend on the model specification, priors, and available observations.Additionally it assumes first-order Markov dependence and conditionally independent Gaussian emission features given the current hidden state. These assumptions may restrict its ability to represent longer-range temporal dependencies and correlations among observed AML indicators.
-- Local sample size and selection. Window size and selection affect the observations available for causal discovery. Selecting windows based on model scores may also change the dependence structure within the selected sample.
-- Causal discovery assumptions. The PC algorithm relies on assumptions about conditional independence and the underlying causal structure. Latent AML states and temporal dependence require particular care when interpreting relationships among observed variables.
-- Scope of evaluation. Graph recovery measures agreement with a specified reference structure. It does not establish that complete causal mechanisms have been recovered or that causal effects have been identified.
-- Investigation budget. The budget is represented by the number of selected windows. This simplifies practical investigation costs, which may vary substantially across cases.
+1. **Synthetic data** The synthetic dataset used deos not capture the full complexity of real financial activity. Results do not establish proper convincing results on a real AML dataset.
+2. **Model assumptions:** The BHMM is trained on a simplified representation of transactional activity. The BHMM can use past information indirectly, but its transition model does not explicitly represent a rule in regard to this past information. A simplified model like this. may treat emission indicators as conditionally independent once the hidden state is known.But in reality, they might remain related even within the same state which in turn can give misleading metrics.
+3. **Local sample size and selection:** Window size and selection could affect the observations available for causal discovery. If only windows with the highest surprise score get selected, only periods with most sudden transaction changes will be investigated. This could be good for detecting anomalies but it could possibly not give enough data for proper causal discovery.
+4. **Causal discovery assumptions:** The observations are sequences of account activity. Standard PC does not  account for the order of observations or their temporal dependence. If temporal observations are treated as independent one, the conditional independence tests may become unreliable.
+5. **Scope of evaluation:** Causal discovery doen not establish that the complete causal mechanisms have been recovered or that all causal effects have been identified.
+6. **Investigation budget:** The budget is represented by the number of selected windows when in reality, analysts take hours to investigate. Therefore, budget has to represent the operational time cost instead of units.
 
 --------
+
+# Future Work
+
+1. Focus on strengthening the experimental steps of this exploratory study. This would involve evaluating multiple data-generating processes, testing alternative investigation-window strategies (for example: adaptive observation windows), and examining why  surprise sometimes performs better than uncertainty.
+2.  Apply  dynamic Bayesian models and temporal causal discovery methods (ex: PCMCI). Additionally, investigate whether additional anomaly-detection features, such as Isolation Forest scores, could improve investigation prioritization.
+3. Apply the previous mthodologies to real world datasets.
+
 
 # Reproducibility
 
 ## Installation
 
-This project uses Python 3.13 and [uv](https://docs.astral.sh/uv/) to manage its environment and dependencies.
+This project uses Python ≥3.10 and [uv](https://docs.astral.sh/uv/) to manage its environment and dependencies.
 
 ### System Requirements
 
@@ -194,7 +209,7 @@ uv sync --locked
 
 ## Reproducing the experiments
 
-On   configs/experiment.toml set the desired parameters to evaluate. 
+On `configs/experiment.toml` set the desired parameters to evaluate. 
 
 Open a new terminal and run:
 
@@ -211,17 +226,17 @@ Use a separate output directory for each experiment to keep results organized.
 
 The `--locked` option requires the dependency lockfile to remain consistent with the project configuration.
 
-### Jupyter Notebooks Alternative
+# Jupyter Notebooks Alternative
 
-In case there are issues with the previous commands, I have created Jupyter Notebooks to run the entirity of the prjects in a more interactive manner. The order is
+In case there are issues with the previous commands, I have created Jupyter Notebooks to run the entirity of the prjects in a more interactive manner. The order is:
+
 1. DGP_interactive
 2. Preprocess_interactive
 3. Model_interactive
 4. Routing_interactive
 5. Causal_interactive
 
---------
-These notebooks replicate everything in run.py and have the same guides as the .py files. 
+- These notebooks replicate everything in run.py and have the same guidelines as the .py files. 
 
 
 ## License
@@ -238,7 +253,7 @@ If you use this work, please cite:
 @article{author2026project,
   title={Bayesian Uncertainty for Routing Local Causal Investigations},
   author={Juan Montenegro},
-  journal={Journal Name},
+  journal={},
   volume={},
   pages={},
   year={2026},
