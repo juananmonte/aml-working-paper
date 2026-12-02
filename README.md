@@ -181,8 +181,8 @@ This project uses Python ≥3.10 and [uv](https://docs.astral.sh/uv/) to manage 
 ### System Requirements
 
 - ​**OS**: Linux/macOS/Windows (Tested on Ubuntu 22.04 LTS)
-- ​**Python**: ≥3.10
-- ​**Hardware**: [Specify if needed, e.g., NVIDIA GPU with CUDA 12.x]
+- ​**Python**: ~=3.13.0
+- The experiment was run on a Github codespace with  2 CPU cores, 8 GB RAM, and 32 GB SSD storage
 
 ### Environment Setup
 
@@ -214,9 +214,7 @@ On `configs/experiment.toml` set the desired parameters to evaluate.
 Open a new terminal and run:
 
 ```bash
-uv run --locked python -m aml_working_paper.run \
-  --config configs/experiment.toml \
-  --output-dir reports/runs/{experiment-name}
+uv run --locked python -m aml_working_paper.run --config configs/experiment.toml --output-dir reports/runs/experiment-01
 ```
 
 The configuration file controls the simulation, Bayesian sampling, window selection, and evaluation settings.
